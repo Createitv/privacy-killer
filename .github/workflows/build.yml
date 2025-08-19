@@ -1,0 +1,85 @@
+name: Build Validation
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v3
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm tsc --noEmit
+
+      - name: Build extension
+        run: pnpm run build
+
+      - name: Package extension
+        run: pnpm run package
+
+      - name: Verify build outputs
+        run: |
+          echo "Checking build outputs..."
+          ls -la build/
+          
+          # Verify Chrome build
+          if [ -d "build/chrome-mv3-prod" ]; then
+            echo "✅ Chrome build found"
+            ls -la build/chrome-mv3-prod/
+          else
+            echo "❌ Chrome build missing"
+            exit 1
+          fi
+          
+          # Verify Firefox build  
+          if [ -d "build/firefox-mv2-prod" ]; then
+            echo "✅ Firefox build found"
+            ls -la build/firefox-mv2-prod/
+          else
+            echo "❌ Firefox build missing"  
+            exit 1
+          fi
+          
+          # Check for packaged files
+          echo "Checking for packaged extensions..."
+          find build/ -name "*.zip" | head -5
+
+      - name: Upload build artifacts (for debugging)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-build-${{ github.sha }}
+          path: build/
+          retention-days: 7

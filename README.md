@@ -27,10 +27,20 @@
 ## 🚀 快速开始
 
 ### 安装
-1. 下载最新版本的扩展包
-2. 打开 Chrome 扩展管理页面 (`chrome://extensions/`)
-3. 开启"开发者模式"
-4. 点击"加载已解压的扩展程序"，选择解压后的文件夹
+1. 从 [Releases](../../releases) 页面下载最新版本
+2. Chrome/Edge: 下载 `privacy-killer-vX.X.X-chrome.zip`
+3. Firefox: 下载 `privacy-killer-vX.X.X-firefox.zip`
+4. 解压并加载到浏览器（详见下方安装指南）
+
+**Chrome/Edge 安装:**
+1. 打开 `chrome://extensions/`
+2. 开启"开发者模式"  
+3. 点击"加载已解压的扩展程序"，选择解压后的文件夹
+
+**Firefox 安装:**
+1. 打开 `about:addons`
+2. 点击设置图标 → "从文件安装附加组件"
+3. 选择下载的 zip 文件（无需解压）
 
 ### 使用
 1. **一键清理**：点击工具栏图标 → "一键清理"
@@ -60,6 +70,23 @@ pnpm build
 # 打包
 pnpm package
 ```
+
+### 自动化发布
+项目配置了 GitHub Actions 自动化流程：
+
+**发布新版本：**
+```bash
+# 创建并推送标签，会自动触发打包和发布
+git tag v0.0.2
+git push origin v0.0.2
+```
+
+**自动化流程：**
+- 🏗️ 自动构建 Chrome 和 Firefox 版本
+- 📦 打包成 zip 文件
+- 🚀 发布到 GitHub Releases
+- 📄 生成详细的发布说明
+- ✅ 构建验证（PR 和主分支推送时）
 
 ### 项目结构
 ```
@@ -141,7 +168,7 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 
 ## 📞 联系方式
 
-- GitHub Issues: [提交问题](https://github.com/privacy-killer/privacy-killer/issues)
+- GitHub Issues: [提交问题](https://github.com/createitv/privacy-killer/issues)
 - 邮箱: privacy-killer@example.com
 
 ---

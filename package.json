@@ -2,8 +2,8 @@
   "name": "privacy-killer",
   "displayName": "Privacy Killer – Auto Clean",
   "version": "0.0.1",
-  "description": "用完即焚的浏览器隐私管家，专为需要不留任何痕迹的重度隐私用户设计",
-  "author": "Privacy Killer Team",
+  "description": "A browser privacy manager for self-destructive use, designed specifically for heavy privacy users who need to leave no trace.",
+  "author": "lingxiaoyao",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
@@ -26,6 +26,7 @@
     "typescript": "5.3.3"
   },
   "manifest": {
+    "default_locale": "en",
     "permissions": [
       "tabs",
       "storage",

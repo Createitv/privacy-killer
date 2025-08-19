@@ -1,4 +1,4 @@
-import { CleanResult } from "./CleanEngine"
+import type { CleanResult } from "./CleanEngine"
 
 export interface NotificationData {
   domain: string
@@ -219,7 +219,11 @@ export class Notifier {
 
   async requestPermissions(): Promise<boolean> {
     try {
-      return await chrome.notifications.getPermissionLevel().then(level => level === "granted")
+      return new Promise((resolve) => {
+        chrome.notifications.getPermissionLevel((level) => {
+          resolve(level === "granted")
+        })
+      })
     } catch {
       return false
     }
@@ -232,12 +236,16 @@ export class Notifier {
   // 清理所有相关通知
   async clearAllNotifications(): Promise<void> {
     try {
-      const notifications = await chrome.notifications.getAll()
-      for (const id in notifications) {
-        if (id.startsWith(this.NOTIFICATION_ID_PREFIX)) {
-          await chrome.notifications.clear(id)
-        }
-      }
+      return new Promise((resolve) => {
+        chrome.notifications.getAll((notifications) => {
+          for (const id of Object.keys(notifications)) {
+            if (id.startsWith(this.NOTIFICATION_ID_PREFIX)) {
+              chrome.notifications.clear(id)
+            }
+          }
+          resolve()
+        })
+      })
     } catch (error) {
       console.error("Failed to clear notifications:", error)
     }

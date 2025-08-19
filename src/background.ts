@@ -1,6 +1,7 @@
 import { CleanEngine } from "~lib/CleanEngine"
 import { LogRepo } from "~lib/LogRepo"
 import { Notifier } from "~lib/Notifier"
+import { getMessage } from "~lib/i18n"
 
 class PrivacyKillerBackground {
   private cleanEngine: CleanEngine
@@ -15,12 +16,30 @@ class PrivacyKillerBackground {
   }
 
   private initializeEventListeners() {
+    // 存储标签页URL映射，用于关闭时获取URL
+    const tabUrlMap = new Map<number, string>()
+
+    // 监听标签页更新，记录URL
+    chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+      if (tab.url && changeInfo.status === 'complete') {
+        tabUrlMap.set(tabId, tab.url)
+      }
+    })
+
+    // 监听新标签页创建
+    chrome.tabs.onCreated.addListener((tab) => {
+      if (tab.url && tab.id) {
+        tabUrlMap.set(tab.id, tab.url)
+      }
+    })
+
     // 监听标签页关闭事件
-    chrome.tabs.onRemoved.addListener(async (tabId, removeInfo) => {
+    chrome.tabs.onRemoved.addListener(async (tabId, _removeInfo) => {
       try {
-        const tab = await this.getTabInfo(tabId)
-        if (tab?.url) {
-          await this.handleTabClosed(tab.url)
+        const url = tabUrlMap.get(tabId)
+        if (url) {
+          await this.handleTabClosed(url)
+          tabUrlMap.delete(tabId)
         }
       } catch (error) {
         console.error("Error handling tab close:", error)
@@ -35,8 +54,8 @@ class PrivacyKillerBackground {
     })
 
     // 监听消息
-    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      this.handleMessage(message, sender, sendResponse)
+    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+      this.handleMessage(message, _sender, sendResponse)
       return true
     })
 
@@ -48,14 +67,6 @@ class PrivacyKillerBackground {
     })
   }
 
-  private async getTabInfo(tabId: number) {
-    try {
-      return await chrome.tabs.get(tabId)
-    } catch {
-      return null
-    }
-  }
-
   private async handleTabClosed(url: string) {
     const domain = this.extractDomain(url)
     if (!domain) return
@@ -63,17 +74,25 @@ class PrivacyKillerBackground {
     const isWhitelisted = await this.isWhitelisted(domain)
     if (isWhitelisted) return
 
-    const settings = await this.getSettings()
-    const cleanResult = await this.cleanEngine.cleanDomain(domain, settings)
-    
-    await this.logRepo.addLog({
-      domain,
-      timestamp: Date.now(),
-      cleanResult,
-      trigger: "tab_close"
-    })
+    // 检查是否启用即焚模式
+    const burnModeEnabled = await this.isBurnModeEnabled(domain)
+    if (burnModeEnabled) {
+      // 即焚模式：显示确认对话框
+      await this.showBurnModeConfirmation(domain)
+    } else {
+      // 普通模式：直接清理
+      const settings = await this.getSettings()
+      const cleanResult = await this.cleanEngine.cleanDomain(domain, settings)
+      
+      await this.logRepo.addLog({
+        domain,
+        timestamp: Date.now(),
+        cleanResult,
+        trigger: "tab_close"
+      })
 
-    await this.notifier.showCleanNotification(domain, cleanResult)
+      await this.notifier.showCleanNotification(domain, cleanResult)
+    }
   }
 
   private async handleQuickClean(url: string) {
@@ -93,7 +112,7 @@ class PrivacyKillerBackground {
     await this.notifier.showCleanNotification(domain, cleanResult)
   }
 
-  private async handleMessage(message: any, sender: any, sendResponse: any) {
+  private async handleMessage(message: any, _sender: any, sendResponse: any) {
     switch (message.type) {
       case "GET_DOMAIN_DATA":
         const domain = this.extractDomain(message.url)
@@ -126,6 +145,31 @@ class PrivacyKillerBackground {
       case "GET_LOGS":
         const logs = await this.logRepo.getLogs(message.limit)
         sendResponse({ success: true, logs })
+        break
+
+      case "EXPORT_LOGS":
+        try {
+          const exportData = await this.logRepo.exportLogs(message.format)
+          sendResponse({ success: true, data: exportData })
+        } catch (error) {
+          console.error("Export logs failed:", error)
+          sendResponse({ success: false, error: getMessage("failed") })
+        }
+        break
+
+      case "CLEAR_LOGS":
+        try {
+          await this.logRepo.clearAllLogs()
+          sendResponse({ success: true })
+        } catch (error) {
+          console.error("Clear logs failed:", error)
+          sendResponse({ success: false, error: getMessage("failed") })
+        }
+        break
+
+      case "UPDATE_BURN_MODE":
+        // 即焚模式状态已在前端更新，这里可以做额外处理
+        sendResponse({ success: true })
         break
 
       default:
@@ -161,6 +205,68 @@ class PrivacyKillerBackground {
         addedAt: Date.now()
       })
       await chrome.storage.sync.set({ whitelist })
+    }
+  }
+
+  private async isBurnModeEnabled(domain: string): Promise<boolean> {
+    const { burnModeDomains = {} } = await chrome.storage.local.get("burnModeDomains")
+    return burnModeDomains[domain] || false
+  }
+
+  private async showBurnModeConfirmation(domain: string) {
+    try {
+      // 创建确认对话框的通知
+      const notificationId = `burn-mode-${domain}-${Date.now()}`
+      await chrome.notifications.create(notificationId, {
+        type: "basic",
+        iconUrl: "assets/icon.png",
+        title: getMessage("burnMode") + "确认",
+        message: getMessage("confirmClearBurnData").replace("{domain}", domain),
+        buttons: [
+          { title: getMessage("clean") },
+          { title: getMessage("cancel") }
+        ],
+        requireInteraction: true
+      })
+
+      // 监听通知点击事件
+      const handleNotificationClick = async (clickedNotificationId: string, buttonIndex?: number) => {
+        if (clickedNotificationId === notificationId) {
+          chrome.notifications.clear(notificationId)
+          
+          if (buttonIndex === 0) { // 确认清除
+            const settings = await this.getSettings()
+            const cleanResult = await this.cleanEngine.cleanDomain(domain, settings)
+            
+            await this.logRepo.addLog({
+              domain,
+              timestamp: Date.now(),
+              cleanResult,
+              trigger: "burn_mode"
+            })
+
+            await this.notifier.showCleanNotification(domain, cleanResult)
+          }
+          
+          // 移除事件监听器
+          chrome.notifications.onButtonClicked.removeListener(handleNotificationClick)
+          chrome.notifications.onClicked.removeListener(handleNotificationClick)
+        }
+      }
+
+      // 添加事件监听器
+      chrome.notifications.onButtonClicked.addListener(handleNotificationClick)
+      chrome.notifications.onClicked.addListener(handleNotificationClick)
+
+      // 10秒后自动清除通知
+      setTimeout(() => {
+        chrome.notifications.clear(notificationId)
+        chrome.notifications.onButtonClicked.removeListener(handleNotificationClick)
+        chrome.notifications.onClicked.removeListener(handleNotificationClick)
+      }, 10000)
+
+    } catch (error) {
+      console.error("Failed to show burn mode confirmation:", error)
     }
   }
 

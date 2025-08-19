@@ -366,5 +366,41 @@
   "dataSizeWarningMessage": {
     "message": "{domain} data size {size}MB exceeds limit {limit}MB",
     "description": "Data size warning message"
+  },
+  "burnMode": {
+    "message": "Burn Mode",
+    "description": "Burn mode button"
+  },
+  "burnModeEnabled": {
+    "message": "Burn Mode Enabled",
+    "description": "Burn mode enabled status"
+  },
+  "burnModeDesc": {
+    "message": "Will prompt to clear all data when closing this tab",
+    "description": "Burn mode description"
+  },
+  "confirmClearBurnData": {
+    "message": "Clear all data for {domain}?",
+    "description": "Confirm burn mode clean message"
+  },
+  "clean": {
+    "message": "Clean",
+    "description": "Clean button"
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Cancel button"
+  },
+  "advancedSettings": {
+    "message": "Advanced Settings",
+    "description": "Advanced settings section title"
+  },
+  "whitelistDesc": {
+    "message": "Manage protected domains",
+    "description": "Whitelist description"
+  },
+  "whitelistHelp": {
+    "message": "Add trusted websites to the whitelist. Data from these sites will not be automatically cleaned.",
+    "description": "Whitelist help text"
   }
 }

@@ -366,5 +366,41 @@
   "dataSizeWarningMessage": {
     "message": "{domain} 数据量 {size}MB 超过限制 {limit}MB",
     "description": "Data size warning message"
+  },
+  "burnMode": {
+    "message": "即焚模式",
+    "description": "Burn mode button"
+  },
+  "burnModeEnabled": {
+    "message": "即焚模式已启用",
+    "description": "Burn mode enabled status"
+  },
+  "burnModeDesc": {
+    "message": "关闭标签页时将提示清除所有数据",
+    "description": "Burn mode description"
+  },
+  "confirmClearBurnData": {
+    "message": "是否清除 {domain} 的所有数据？",
+    "description": "Confirm burn mode clean message"
+  },
+  "clean": {
+    "message": "清理",
+    "description": "Clean button"
+  },
+  "cancel": {
+    "message": "取消",
+    "description": "Cancel button"
+  },
+  "advancedSettings": {
+    "message": "高级设置",
+    "description": "Advanced settings section title"
+  },
+  "whitelistDesc": {
+    "message": "管理受保护的域名",
+    "description": "Whitelist description"
+  },
+  "whitelistHelp": {
+    "message": "添加您信任的网站到白名单中，这些网站的数据将不会被自动清理。",
+    "description": "Whitelist help text"
   }
 }
