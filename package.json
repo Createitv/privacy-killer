@@ -1,9 +1,9 @@
 {
   "name": "privacy-killer",
-  "displayName": "Privacy killer",
+  "displayName": "Privacy Killer – Auto Clean",
   "version": "0.0.1",
-  "description": "A basic Plasmo extension.",
-  "author": "Plasmo Corp. <foss@plasmo.com>",
+  "description": "用完即焚的浏览器隐私管家，专为需要不留任何痕迹的重度隐私用户设计",
+  "author": "Privacy Killer Team",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
@@ -26,8 +26,25 @@
     "typescript": "5.3.3"
   },
   "manifest": {
+    "permissions": [
+      "tabs",
+      "storage",
+      "cookies",
+      "notifications",
+      "alarms",
+      "browsingData",
+      "background"
+    ],
     "host_permissions": [
-      "https://*/*"
-    ]
+      "<all_urls>"
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "Privacy Killer"
+    },
+    "options_page": "options.html",
+    "background": {
+      "service_worker": "background.js"
+    }
   }
 }

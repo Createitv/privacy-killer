@@ -1,0 +1,370 @@
+{
+  "appName": {
+    "message": "Privacy Killer – Auto Clean",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "用完即焚的浏览器隐私管家，专为需要不留任何痕迹的重度隐私用户设计",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "Privacy Killer",
+    "description": "Popup window title"
+  },
+  "unknownDomain": {
+    "message": "未知域名",
+    "description": "Unknown domain placeholder"
+  },
+  "cleanNow": {
+    "message": "一键清理",
+    "description": "Clean now button"
+  },
+  "addToWhitelist": {
+    "message": "加白名单",
+    "description": "Add to whitelist button"
+  },
+  "protected": {
+    "message": "已保护",
+    "description": "Protected status"
+  },
+  "cleaningMode": {
+    "message": "清理模式",
+    "description": "Cleaning mode section title"
+  },
+  "modeStandard": {
+    "message": "标准",
+    "description": "Standard mode"
+  },
+  "modeDeep": {
+    "message": "深度",
+    "description": "Deep mode"
+  },
+  "modeCustom": {
+    "message": "自定义",
+    "description": "Custom mode"
+  },
+  "modeStandardDesc": {
+    "message": "仅清理 Cookie 和存储",
+    "description": "Standard mode description"
+  },
+  "modeDeepDesc": {
+    "message": "额外清理缓存和 Service Worker",
+    "description": "Deep mode description"
+  },
+  "modeCustomDesc": {
+    "message": "在选项页配置详细规则",
+    "description": "Custom mode description"
+  },
+  "recentCleans": {
+    "message": "最近清理",
+    "description": "Recent cleans section title"
+  },
+  "viewAll": {
+    "message": "查看全部",
+    "description": "View all link"
+  },
+  "noCleanRecords": {
+    "message": "暂无清理记录",
+    "description": "No clean records message"
+  },
+  "exportLogs": {
+    "message": "导出日志",
+    "description": "Export logs button"
+  },
+  "feedback": {
+    "message": "反馈",
+    "description": "Feedback button"
+  },
+  "items": {
+    "message": "项目",
+    "description": "Items unit"
+  },
+  "lastClean": {
+    "message": "上次清理",
+    "description": "Last clean prefix"
+  },
+  "justNow": {
+    "message": "刚刚",
+    "description": "Just now time"
+  },
+  "minutesAgo": {
+    "message": "分钟前",
+    "description": "Minutes ago suffix"
+  },
+  "hoursAgo": {
+    "message": "小时前",
+    "description": "Hours ago suffix"
+  },
+  "daysAgo": {
+    "message": "天前",
+    "description": "Days ago suffix"
+  },
+  "cleanRules": {
+    "message": "清理规则",
+    "description": "Clean rules tab"
+  },
+  "whitelist": {
+    "message": "白名单",
+    "description": "Whitelist tab"
+  },
+  "logsAudit": {
+    "message": "日志审计",
+    "description": "Logs audit tab"
+  },
+  "labFeatures": {
+    "message": "实验功能",
+    "description": "Lab features tab"
+  },
+  "autoClean": {
+    "message": "自动清理",
+    "description": "Auto clean setting"
+  },
+  "autoCleanDesc": {
+    "message": "关闭标签页时自动清理该域名的数据",
+    "description": "Auto clean description"
+  },
+  "deepClean": {
+    "message": "深度清理",
+    "description": "Deep clean setting"
+  },
+  "deepCleanDesc": {
+    "message": "额外清理缓存和 Service Worker",
+    "description": "Deep clean description"
+  },
+  "cleanCache": {
+    "message": "清理缓存",
+    "description": "Clean cache setting"
+  },
+  "cleanCacheDesc": {
+    "message": "清理浏览器缓存数据",
+    "description": "Clean cache description"
+  },
+  "cleanServiceWorker": {
+    "message": "清理 Service Worker",
+    "description": "Clean service worker setting"
+  },
+  "cleanServiceWorkerDesc": {
+    "message": "清理注册的 Service Worker",
+    "description": "Clean service worker description"
+  },
+  "confirmBeforeClean": {
+    "message": "清理前确认",
+    "description": "Confirm before clean setting"
+  },
+  "confirmBeforeCleanDesc": {
+    "message": "清理前显示确认对话框",
+    "description": "Confirm before clean description"
+  },
+  "minCleanInterval": {
+    "message": "最小清理间隔（分钟）",
+    "description": "Minimum clean interval label"
+  },
+  "intervalZeroDesc": {
+    "message": "设置为 0 表示立即清理",
+    "description": "Zero interval description"
+  },
+  "dataSizeWarning": {
+    "message": "数据量警告阈值（MB）",
+    "description": "Data size warning threshold label"
+  },
+  "dataSizeWarningDesc": {
+    "message": "超过此大小时会显示警告",
+    "description": "Data size warning description"
+  },
+  "addWhitelist": {
+    "message": "添加白名单",
+    "description": "Add whitelist section title"
+  },
+  "domainPlaceholder": {
+    "message": "输入域名，如 example.com 或 *.example.com",
+    "description": "Domain input placeholder"
+  },
+  "add": {
+    "message": "添加",
+    "description": "Add button"
+  },
+  "wildcardSupport": {
+    "message": "支持通配符，如 *.example.com 匹配所有子域名",
+    "description": "Wildcard support description"
+  },
+  "whitelistItems": {
+    "message": "白名单列表",
+    "description": "Whitelist items section title"
+  },
+  "domain": {
+    "message": "域名",
+    "description": "Domain column header"
+  },
+  "protectionScope": {
+    "message": "保护范围",
+    "description": "Protection scope column header"
+  },
+  "status": {
+    "message": "状态",
+    "description": "Status column header"
+  },
+  "actions": {
+    "message": "操作",
+    "description": "Actions column header"
+  },
+  "enable": {
+    "message": "启用",
+    "description": "Enable label"
+  },
+  "delete": {
+    "message": "删除",
+    "description": "Delete button"
+  },
+  "noWhitelistItems": {
+    "message": "暂无白名单项目",
+    "description": "No whitelist items message"
+  },
+  "logFilter": {
+    "message": "日志筛选",
+    "description": "Log filter section title"
+  },
+  "exportJSON": {
+    "message": "导出 JSON",
+    "description": "Export JSON button"
+  },
+  "exportCSV": {
+    "message": "导出 CSV",
+    "description": "Export CSV button"
+  },
+  "clearLogs": {
+    "message": "清空日志",
+    "description": "Clear logs button"
+  },
+  "filterDomain": {
+    "message": "筛选域名...",
+    "description": "Filter domain placeholder"
+  },
+  "cleanLogs": {
+    "message": "清理日志",
+    "description": "Clean logs section title"
+  },
+  "totalRecords": {
+    "message": "共 {count} 条记录",
+    "description": "Total records count"
+  },
+  "time": {
+    "message": "时间",
+    "description": "Time column header"
+  },
+  "trigger": {
+    "message": "触发方式",
+    "description": "Trigger column header"
+  },
+  "cleanResult": {
+    "message": "清理结果",
+    "description": "Clean result column header"
+  },
+  "triggerTabClose": {
+    "message": "关闭标签",
+    "description": "Tab close trigger"
+  },
+  "triggerManual": {
+    "message": "手动清理",
+    "description": "Manual trigger"
+  },
+  "triggerPopup": {
+    "message": "弹窗清理",
+    "description": "Popup trigger"
+  },
+  "triggerScheduled": {
+    "message": "定时清理",
+    "description": "Scheduled trigger"
+  },
+  "success": {
+    "message": "成功",
+    "description": "Success status"
+  },
+  "failed": {
+    "message": "失败",
+    "description": "Failed status"
+  },
+  "noLogRecords": {
+    "message": "暂无日志记录",
+    "description": "No log records message"
+  },
+  "labFeaturesTitle": {
+    "message": "实验功能",
+    "description": "Lab features title"
+  },
+  "labWarning": {
+    "message": "实验功能警告",
+    "description": "Lab warning title"
+  },
+  "labWarningDesc": {
+    "message": "以下功能正在开发中，可能不稳定或有安全风险。请谨慎使用。",
+    "description": "Lab warning description"
+  },
+  "cleanHSTS": {
+    "message": "清理 HSTS 数据",
+    "description": "Clean HSTS setting"
+  },
+  "cleanHSTSDesc": {
+    "message": "清理 HTTP Strict Transport Security 设置（实验性）",
+    "description": "Clean HSTS description"
+  },
+  "about": {
+    "message": "关于",
+    "description": "About section title"
+  },
+  "version": {
+    "message": "版本",
+    "description": "Version label"
+  },
+  "githubRepo": {
+    "message": "GitHub 仓库",
+    "description": "GitHub repository link"
+  },
+  "reportIssue": {
+    "message": "报告问题",
+    "description": "Report issue link"
+  },
+  "resetAllSettings": {
+    "message": "重置所有设置",
+    "description": "Reset all settings button"
+  },
+  "confirmResetSettings": {
+    "message": "确定要重置所有设置吗？此操作无法撤销。",
+    "description": "Confirm reset settings message"
+  },
+  "confirmClearLogs": {
+    "message": "确定要清除所有日志吗？此操作无法撤销。",
+    "description": "Confirm clear logs message"
+  },
+  "cleanedNotificationTitle": {
+    "message": "{domain} 已清理",
+    "description": "Clean notification title"
+  },
+  "cleanFailedNotificationTitle": {
+    "message": "{domain} 清理失败",
+    "description": "Clean failed notification title"
+  },
+  "cleanedNotificationMessage": {
+    "message": "已清理: {items}",
+    "description": "Clean notification message"
+  },
+  "cleanFailedNotificationMessage": {
+    "message": "错误: {errors}",
+    "description": "Clean failed notification message"
+  },
+  "batchCleanCompleteTitle": {
+    "message": "批量清理完成",
+    "description": "Batch clean complete title"
+  },
+  "batchCleanCompleteMessage": {
+    "message": "成功: {success}/{total} 个域名，共清理 {items} 项数据",
+    "description": "Batch clean complete message"
+  },
+  "dataSizeWarningTitle": {
+    "message": "数据量警告",
+    "description": "Data size warning title"
+  },
+  "dataSizeWarningMessage": {
+    "message": "{domain} 数据量 {size}MB 超过限制 {limit}MB",
+    "description": "Data size warning message"
+  }
+}

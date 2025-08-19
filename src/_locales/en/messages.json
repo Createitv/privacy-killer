@@ -1,0 +1,370 @@
+{
+  "appName": {
+    "message": "Privacy Killer – Auto Clean",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "The ultimate browser privacy manager with auto-clean functionality for privacy-conscious users",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "Privacy Killer",
+    "description": "Popup window title"
+  },
+  "unknownDomain": {
+    "message": "Unknown Domain",
+    "description": "Unknown domain placeholder"
+  },
+  "cleanNow": {
+    "message": "Clean Now",
+    "description": "Clean now button"
+  },
+  "addToWhitelist": {
+    "message": "Add Whitelist",
+    "description": "Add to whitelist button"
+  },
+  "protected": {
+    "message": "Protected",
+    "description": "Protected status"
+  },
+  "cleaningMode": {
+    "message": "Cleaning Mode",
+    "description": "Cleaning mode section title"
+  },
+  "modeStandard": {
+    "message": "Standard",
+    "description": "Standard mode"
+  },
+  "modeDeep": {
+    "message": "Deep",
+    "description": "Deep mode"
+  },
+  "modeCustom": {
+    "message": "Custom",
+    "description": "Custom mode"
+  },
+  "modeStandardDesc": {
+    "message": "Clean cookies and storage only",
+    "description": "Standard mode description"
+  },
+  "modeDeepDesc": {
+    "message": "Additional cache and service worker cleanup",
+    "description": "Deep mode description"
+  },
+  "modeCustomDesc": {
+    "message": "Configure detailed rules in options",
+    "description": "Custom mode description"
+  },
+  "recentCleans": {
+    "message": "Recent Cleans",
+    "description": "Recent cleans section title"
+  },
+  "viewAll": {
+    "message": "View All",
+    "description": "View all link"
+  },
+  "noCleanRecords": {
+    "message": "No clean records",
+    "description": "No clean records message"
+  },
+  "exportLogs": {
+    "message": "Export Logs",
+    "description": "Export logs button"
+  },
+  "feedback": {
+    "message": "Feedback",
+    "description": "Feedback button"
+  },
+  "items": {
+    "message": "items",
+    "description": "Items unit"
+  },
+  "lastClean": {
+    "message": "Last clean",
+    "description": "Last clean prefix"
+  },
+  "justNow": {
+    "message": "just now",
+    "description": "Just now time"
+  },
+  "minutesAgo": {
+    "message": "minutes ago",
+    "description": "Minutes ago suffix"
+  },
+  "hoursAgo": {
+    "message": "hours ago",
+    "description": "Hours ago suffix"
+  },
+  "daysAgo": {
+    "message": "days ago",
+    "description": "Days ago suffix"
+  },
+  "cleanRules": {
+    "message": "Clean Rules",
+    "description": "Clean rules tab"
+  },
+  "whitelist": {
+    "message": "Whitelist",
+    "description": "Whitelist tab"
+  },
+  "logsAudit": {
+    "message": "Logs & Audit",
+    "description": "Logs audit tab"
+  },
+  "labFeatures": {
+    "message": "Lab Features",
+    "description": "Lab features tab"
+  },
+  "autoClean": {
+    "message": "Auto Clean",
+    "description": "Auto clean setting"
+  },
+  "autoCleanDesc": {
+    "message": "Automatically clean domain data when closing tabs",
+    "description": "Auto clean description"
+  },
+  "deepClean": {
+    "message": "Deep Clean",
+    "description": "Deep clean setting"
+  },
+  "deepCleanDesc": {
+    "message": "Additionally clean cache and service workers",
+    "description": "Deep clean description"
+  },
+  "cleanCache": {
+    "message": "Clean Cache",
+    "description": "Clean cache setting"
+  },
+  "cleanCacheDesc": {
+    "message": "Clean browser cache data",
+    "description": "Clean cache description"
+  },
+  "cleanServiceWorker": {
+    "message": "Clean Service Workers",
+    "description": "Clean service worker setting"
+  },
+  "cleanServiceWorkerDesc": {
+    "message": "Clean registered service workers",
+    "description": "Clean service worker description"
+  },
+  "confirmBeforeClean": {
+    "message": "Confirm Before Clean",
+    "description": "Confirm before clean setting"
+  },
+  "confirmBeforeCleanDesc": {
+    "message": "Show confirmation dialog before cleaning",
+    "description": "Confirm before clean description"
+  },
+  "minCleanInterval": {
+    "message": "Minimum Clean Interval (minutes)",
+    "description": "Minimum clean interval label"
+  },
+  "intervalZeroDesc": {
+    "message": "Set to 0 for immediate cleaning",
+    "description": "Zero interval description"
+  },
+  "dataSizeWarning": {
+    "message": "Data Size Warning Threshold (MB)",
+    "description": "Data size warning threshold label"
+  },
+  "dataSizeWarningDesc": {
+    "message": "Show warning when data exceeds this size",
+    "description": "Data size warning description"
+  },
+  "addWhitelist": {
+    "message": "Add to Whitelist",
+    "description": "Add whitelist section title"
+  },
+  "domainPlaceholder": {
+    "message": "Enter domain like example.com or *.example.com",
+    "description": "Domain input placeholder"
+  },
+  "add": {
+    "message": "Add",
+    "description": "Add button"
+  },
+  "wildcardSupport": {
+    "message": "Supports wildcards like *.example.com to match all subdomains",
+    "description": "Wildcard support description"
+  },
+  "whitelistItems": {
+    "message": "Whitelist Items",
+    "description": "Whitelist items section title"
+  },
+  "domain": {
+    "message": "Domain",
+    "description": "Domain column header"
+  },
+  "protectionScope": {
+    "message": "Protection Scope",
+    "description": "Protection scope column header"
+  },
+  "status": {
+    "message": "Status",
+    "description": "Status column header"
+  },
+  "actions": {
+    "message": "Actions",
+    "description": "Actions column header"
+  },
+  "enable": {
+    "message": "Enable",
+    "description": "Enable label"
+  },
+  "delete": {
+    "message": "Delete",
+    "description": "Delete button"
+  },
+  "noWhitelistItems": {
+    "message": "No whitelist items",
+    "description": "No whitelist items message"
+  },
+  "logFilter": {
+    "message": "Log Filter",
+    "description": "Log filter section title"
+  },
+  "exportJSON": {
+    "message": "Export JSON",
+    "description": "Export JSON button"
+  },
+  "exportCSV": {
+    "message": "Export CSV",
+    "description": "Export CSV button"
+  },
+  "clearLogs": {
+    "message": "Clear Logs",
+    "description": "Clear logs button"
+  },
+  "filterDomain": {
+    "message": "Filter by domain...",
+    "description": "Filter domain placeholder"
+  },
+  "cleanLogs": {
+    "message": "Clean Logs",
+    "description": "Clean logs section title"
+  },
+  "totalRecords": {
+    "message": "Total {count} records",
+    "description": "Total records count"
+  },
+  "time": {
+    "message": "Time",
+    "description": "Time column header"
+  },
+  "trigger": {
+    "message": "Trigger",
+    "description": "Trigger column header"
+  },
+  "cleanResult": {
+    "message": "Clean Result",
+    "description": "Clean result column header"
+  },
+  "triggerTabClose": {
+    "message": "Tab Close",
+    "description": "Tab close trigger"
+  },
+  "triggerManual": {
+    "message": "Manual",
+    "description": "Manual trigger"
+  },
+  "triggerPopup": {
+    "message": "Popup",
+    "description": "Popup trigger"
+  },
+  "triggerScheduled": {
+    "message": "Scheduled",
+    "description": "Scheduled trigger"
+  },
+  "success": {
+    "message": "Success",
+    "description": "Success status"
+  },
+  "failed": {
+    "message": "Failed",
+    "description": "Failed status"
+  },
+  "noLogRecords": {
+    "message": "No log records",
+    "description": "No log records message"
+  },
+  "labFeaturesTitle": {
+    "message": "Lab Features",
+    "description": "Lab features title"
+  },
+  "labWarning": {
+    "message": "Experimental Features Warning",
+    "description": "Lab warning title"
+  },
+  "labWarningDesc": {
+    "message": "The following features are under development and may be unstable or have security risks. Use with caution.",
+    "description": "Lab warning description"
+  },
+  "cleanHSTS": {
+    "message": "Clean HSTS Data",
+    "description": "Clean HSTS setting"
+  },
+  "cleanHSTSDesc": {
+    "message": "Clean HTTP Strict Transport Security settings (experimental)",
+    "description": "Clean HSTS description"
+  },
+  "about": {
+    "message": "About",
+    "description": "About section title"
+  },
+  "version": {
+    "message": "Version",
+    "description": "Version label"
+  },
+  "githubRepo": {
+    "message": "GitHub Repository",
+    "description": "GitHub repository link"
+  },
+  "reportIssue": {
+    "message": "Report Issue",
+    "description": "Report issue link"
+  },
+  "resetAllSettings": {
+    "message": "Reset All Settings",
+    "description": "Reset all settings button"
+  },
+  "confirmResetSettings": {
+    "message": "Are you sure you want to reset all settings? This action cannot be undone.",
+    "description": "Confirm reset settings message"
+  },
+  "confirmClearLogs": {
+    "message": "Are you sure you want to clear all logs? This action cannot be undone.",
+    "description": "Confirm clear logs message"
+  },
+  "cleanedNotificationTitle": {
+    "message": "{domain} cleaned",
+    "description": "Clean notification title"
+  },
+  "cleanFailedNotificationTitle": {
+    "message": "{domain} clean failed",
+    "description": "Clean failed notification title"
+  },
+  "cleanedNotificationMessage": {
+    "message": "Cleaned: {items}",
+    "description": "Clean notification message"
+  },
+  "cleanFailedNotificationMessage": {
+    "message": "Error: {errors}",
+    "description": "Clean failed notification message"
+  },
+  "batchCleanCompleteTitle": {
+    "message": "Batch Clean Complete",
+    "description": "Batch clean complete title"
+  },
+  "batchCleanCompleteMessage": {
+    "message": "Success: {success}/{total} domains, cleaned {items} items total",
+    "description": "Batch clean complete message"
+  },
+  "dataSizeWarningTitle": {
+    "message": "Data Size Warning",
+    "description": "Data size warning title"
+  },
+  "dataSizeWarningMessage": {
+    "message": "{domain} data size {size}MB exceeds limit {limit}MB",
+    "description": "Data size warning message"
+  }
+}

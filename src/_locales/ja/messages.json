@@ -1,0 +1,158 @@
+{
+  "appName": {
+    "message": "Privacy Killer – Auto Clean",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "プライバシー重視のユーザー向けの使い捨てブラウザプライバシーマネージャー",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "Privacy Killer",
+    "description": "Popup window title"
+  },
+  "unknownDomain": {
+    "message": "不明なドメイン",
+    "description": "Unknown domain placeholder"
+  },
+  "cleanNow": {
+    "message": "今すぐクリーン",
+    "description": "Clean now button"
+  },
+  "addToWhitelist": {
+    "message": "ホワイトリストに追加",
+    "description": "Add to whitelist button"
+  },
+  "protected": {
+    "message": "保護済み",
+    "description": "Protected status"
+  },
+  "cleaningMode": {
+    "message": "クリーニングモード",
+    "description": "Cleaning mode section title"
+  },
+  "modeStandard": {
+    "message": "標準",
+    "description": "Standard mode"
+  },
+  "modeDeep": {
+    "message": "ディープ",
+    "description": "Deep mode"
+  },
+  "modeCustom": {
+    "message": "カスタム",
+    "description": "Custom mode"
+  },
+  "modeStandardDesc": {
+    "message": "Cookieとストレージのみをクリーン",
+    "description": "Standard mode description"
+  },
+  "modeDeepDesc": {
+    "message": "キャッシュとサービスワーカーも追加でクリーン",
+    "description": "Deep mode description"
+  },
+  "modeCustomDesc": {
+    "message": "オプションページで詳細ルールを設定",
+    "description": "Custom mode description"
+  },
+  "recentCleans": {
+    "message": "最近のクリーン",
+    "description": "Recent cleans section title"
+  },
+  "viewAll": {
+    "message": "すべて表示",
+    "description": "View all link"
+  },
+  "noCleanRecords": {
+    "message": "クリーン記録がありません",
+    "description": "No clean records message"
+  },
+  "exportLogs": {
+    "message": "ログエクスポート",
+    "description": "Export logs button"
+  },
+  "feedback": {
+    "message": "フィードバック",
+    "description": "Feedback button"
+  },
+  "items": {
+    "message": "項目",
+    "description": "Items unit"
+  },
+  "lastClean": {
+    "message": "最後のクリーン",
+    "description": "Last clean prefix"
+  },
+  "justNow": {
+    "message": "たった今",
+    "description": "Just now time"
+  },
+  "minutesAgo": {
+    "message": "分前",
+    "description": "Minutes ago suffix"
+  },
+  "hoursAgo": {
+    "message": "時間前",
+    "description": "Hours ago suffix"
+  },
+  "daysAgo": {
+    "message": "日前",
+    "description": "Days ago suffix"
+  },
+  "cleanRules": {
+    "message": "クリーンルール",
+    "description": "Clean rules tab"
+  },
+  "whitelist": {
+    "message": "ホワイトリスト",
+    "description": "Whitelist tab"
+  },
+  "logsAudit": {
+    "message": "ログ監査",
+    "description": "Logs audit tab"
+  },
+  "labFeatures": {
+    "message": "実験的機能",
+    "description": "Lab features tab"
+  },
+  "autoClean": {
+    "message": "自動クリーン",
+    "description": "Auto clean setting"
+  },
+  "autoCleanDesc": {
+    "message": "タブを閉じるときにドメインデータを自動的にクリーン",
+    "description": "Auto clean description"
+  },
+  "deepClean": {
+    "message": "ディープクリーン",
+    "description": "Deep clean setting"
+  },
+  "deepCleanDesc": {
+    "message": "キャッシュとサービスワーカーも追加でクリーン",
+    "description": "Deep clean description"
+  },
+  "cleanCache": {
+    "message": "キャッシュクリーン",
+    "description": "Clean cache setting"
+  },
+  "cleanCacheDesc": {
+    "message": "ブラウザキャッシュデータをクリーン",
+    "description": "Clean cache description"
+  },
+  "cleanServiceWorker": {
+    "message": "サービスワーカークリーン",
+    "description": "Clean service worker setting"
+  },
+  "cleanServiceWorkerDesc": {
+    "message": "登録されたサービスワーカーをクリーン",
+    "description": "Clean service worker description"
+  },
+  "confirmBeforeClean": {
+    "message": "クリーン前確認",
+    "description": "Confirm before clean setting"
+  },
+  "confirmBeforeCleanDesc": {
+    "message": "クリーン前に確認ダイアログを表示",
+    "description": "Confirm before clean description"
+  }
+}
